@@ -221,7 +221,7 @@ function zeichneStatus() {
   document.getElementById('letzte').textContent = s.letzte_nachricht || '';
   document.getElementById('lernInfo').textContent = c?.fertig.warten === 'auto' ? `gilt als fertig nach ${s.warte_sek} s` : '';
   const p = s.pausen || [], max = Math.max(10, ...p, s.warte_sek);
-  document.getElementById('pausen').innerHTML = p.map(x => `<i style="height:${Math.max(4, x / max * 100)}%" title="${x} s"></i>`).join('') + `<i class="cut" style="height:${s.warte_sek / max * 100}%;flex:.6" title="Grenze ${s.warte_sek} s"></i>`;
+  document.getElementById('pausen').innerHTML = p.map(x => `<i style="height:${Math.max(4, x / max * 100)}%" title="${x} s"></i>`).join('') + `<i class="cut" style="height:${s.warte_sek / max * 100}%" title="Grenze ${s.warte_sek} s"></i>`;
   document.getElementById('pausenText').textContent = s.gelernt < 5 ? `Lernt noch (${s.gelernt} von 5 Pausen gemessen). Bis dahin gilt er nach ${s.warte_sek} s Stille als fertig.` : `Gelernt aus ${s.gelernt} Denkpausen (grau, letzte ${p.length}). Goldener Balken = Grenze: wer länger still ist, ist fertig.`;
   document.getElementById('naechste').innerHTML = (s.naechste || []).map(n => `<div>${esc(uhr(n.wann))} · ${esc(n.plan)}</div>`).join('') || 'Kein Zeitplan aktiv.';
   document.getElementById('verlauf').innerHTML = (s.verlauf || []).map(l => `<div class="${esc(l.art)}"><time>${esc(uhr(l.t))}</time>${esc(l.text)}</div>`).join('');
