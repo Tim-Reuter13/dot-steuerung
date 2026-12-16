@@ -46,7 +46,7 @@
   #bar span { margin-right:auto; color:var(--warn); }
   .bars { display:flex; align-items:flex-end; gap:3px; height:34px; margin-top:6px; }
   .bars i { flex:1; background:#4b5361; border-radius:2px 2px 0 0; min-height:2px; }
-  .bars i.cut { background:var(--acc); }
+  .bars i.cut { background:var(--acc); flex:none; width:7px; }
   a { color:var(--blue); }
   .hidden { display:none !important; }
   .msg { white-space:pre-wrap; background:#181b1f; border-radius:9px; padding:9px 11px; font-size:14px; max-height:150px; overflow:auto; }
@@ -169,9 +169,9 @@ async function hochladen(cfg) {
 const dotCfg = () => CFG?.dots?.[wahl]?.cfg;
 const dotSt = () => STATUS?.dots?.find(d => d.id === wahl);
 function zeichne() {
-  const c = dotCfg(), s = dotSt();
   const ids = Object.keys(CFG?.dots || {});
   if (!wahl || !ids.includes(wahl)) wahl = ids[0];
+  const c = dotCfg();
   localStorage.dotWahl = wahl || '';
   document.getElementById('dotSel').innerHTML = ids.map(id => `<option value="${esc(id)}" ${id === wahl ? 'selected' : ''}>${esc(CFG.dots[id].name || id)}</option>`).join('');
   document.getElementById('dotSel').classList.toggle('hidden', ids.length < 2);
